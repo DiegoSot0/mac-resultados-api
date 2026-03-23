@@ -324,5 +324,42 @@ class OcupabilidadController extends Controller
                 'error'   => $e->getMessage()
             ], 500);
         }
-    }   
+    }
+    public function resumenAsistHabilesModuloEntidad(Request $request)
+    {
+        $request->validate([
+            'fecha_inicio' => 'required|date',
+            'fecha_fin'    => 'required|date|after_or_equal:fecha_inicio',
+            'identidad'    => 'sometimes|integer|min:0'
+        ]);
+
+        $fechaInicio = $request->input('fecha_inicio');
+        $fechaFin    = $request->input('fecha_fin');
+        $identidad   = $request->input('identidad', 0); // 0 = todas las entidades
+
+        try {
+
+            $resultados = DB::select(
+                'CALL db_centro_mac_reporte.SP_RESUMEN_ASIST_HABILES_MODULO_ENTIDAD(?, ?, ?)',
+                [$identidad, $fechaInicio, $fechaFin]
+            );
+
+            $ordenados = collect($resultados)
+                ->sortBy([
+                    ['NOMBRE_ENTIDAD', 'asc'],
+                    ['NOMBRE_MAC', 'asc'],
+                    ['N_MODULO', 'asc']
+                ])
+                ->values();
+
+            return response()->json([
+                'data' => $ordenados
+            ]);
+        } catch (\Exception $e) {
+
+            return response()->json([
+                'error' => 'Error al ejecutar el procedimiento: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 }

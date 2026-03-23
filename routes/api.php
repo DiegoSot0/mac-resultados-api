@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\OcupabilidadController;
 use App\Http\Controllers\Api\PuntualidadController;
+use App\Http\Controllers\Api\InterrupcionesController;
 
 /*
 |--------------------------------------------------------------------------
@@ -43,7 +44,8 @@ Route::get('ocupabilidad/listar-macs', [OcupabilidadController::class, 'listarCe
 Route::get('ocupabilidad/listar-entidades', [OcupabilidadController::class, 'listarEntidadesActivas']);
 
 Route::get('/ocupabilidad/resumen-mensual-mac-entidad', [OcupabilidadController::class, 'resumenMensualMacEntidad']);
-
+Route::get('/ocupabilidad/resumen-modulo-entidad',[OcupabilidadController::class, 'resumenAsistHabilesModuloEntidad']
+);
 //---------------------- PUNTUALIDAD -------------------------------------------------
 Route::get('/puntualidad/resumen', [PuntualidadController::class, 'resumen']);
 Route::get('/puntualidad/resumen-modulo', [PuntualidadController::class, 'resumenPorModulo']);
@@ -71,3 +73,10 @@ Route::get('/cumplimiento/centros', [CumplimientoMacController::class, 'centros'
 Route::get('/cumplimiento/entidades', [CumplimientoMacController::class, 'entidades']);
 Route::get('/cumplimiento/entidad-mac', [CumplimientoMacController::class, 'resumenEntidadPorMac']);
 Route::get('/cumplimiento/entidad-total', [CumplimientoMacController::class, 'resumenEntidadTotal']);
+
+Route::prefix('interrupciones')->group(function () {
+    Route::get('/resumen-mac', [InterrupcionesController::class, 'resumenMac']);
+    Route::get('/resumen-entidad', [InterrupcionesController::class, 'resumenMacEntidad']);
+    Route::get('/entidad-mac', [InterrupcionesController::class, 'entidadMac']);
+    Route::get('/tipificacion-mac', [InterrupcionesController::class, 'tipificacionMac']);
+});
