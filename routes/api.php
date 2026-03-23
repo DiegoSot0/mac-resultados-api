@@ -79,4 +79,5 @@ Route::prefix('interrupciones')->group(function () {
     Route::get('/resumen-entidad', [InterrupcionesController::class, 'resumenMacEntidad']);
     Route::get('/entidad-mac', [InterrupcionesController::class, 'entidadMac']);
     Route::get('/tipificacion-mac', [InterrupcionesController::class, 'tipificacionMac']);
+    Route::get('/listar-tipificaciones', [InterrupcionesController::class, 'listarTipificaciones']);
 });
